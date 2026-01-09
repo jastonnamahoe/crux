@@ -1,0 +1,1319 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="crux.CompilerStageTests" time="12.809" tests="250" errors="200" skipped="0" failures="0">
+  <properties>
+    <property name="gopherProxySet" value="false"/>
+    <property name="awt.toolkit" value="sun.lwawt.macosx.LWCToolkit"/>
+    <property name="java.specification.version" value="11"/>
+    <property name="sun.cpu.isalist" value=""/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.class.path" value="/Users/jaston/IdeaProjects/crux/target/test-classes:/Users/jaston/IdeaProjects/crux/target/classes:/Users/jaston/.m2/repository/org/antlr/antlr4-runtime/4.7.2/antlr4-runtime-4.7.2.jar:/Users/jaston/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.5.2/junit-jupiter-api-5.5.2.jar:/Users/jaston/.m2/repository/org/apiguardian/apiguardian-api/1.1.0/apiguardian-api-1.1.0.jar:/Users/jaston/.m2/repository/org/opentest4j/opentest4j/1.2.0/opentest4j-1.2.0.jar:/Users/jaston/.m2/repository/org/junit/platform/junit-platform-commons/1.5.2/junit-platform-commons-1.5.2.jar:/Users/jaston/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.5.2/junit-jupiter-engine-5.5.2.jar:/Users/jaston/.m2/repository/org/junit/platform/junit-platform-engine/1.5.2/junit-platform-engine-1.5.2.jar:"/>
+    <property name="java.vm.vendor" value="Eclipse Adoptium"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="java.vendor.url" value="https://adoptium.net/"/>
+    <property name="user.timezone" value=""/>
+    <property name="java.vm.specification.version" value="11"/>
+    <property name="os.name" value="Mac OS X"/>
+    <property name="user.country" value="US"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="sun.boot.library.path" value="/Library/Java/JavaVirtualMachines/temurin-11.jdk/Contents/Home/lib"/>
+    <property name="sun.java.command" value="/Users/jaston/IdeaProjects/crux/target/surefire/surefirebooter16715624497581328353.jar /Users/jaston/IdeaProjects/crux/target/surefire 2026-01-09T15-42-41_449-jvmRun1 surefire8567155924580140954tmp surefire_014469019384959579263tmp"/>
+    <property name="http.nonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="/Users/jaston/IdeaProjects/crux/target/test-classes:/Users/jaston/IdeaProjects/crux/target/classes:/Users/jaston/.m2/repository/org/antlr/antlr4-runtime/4.7.2/antlr4-runtime-4.7.2.jar:/Users/jaston/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.5.2/junit-jupiter-api-5.5.2.jar:/Users/jaston/.m2/repository/org/apiguardian/apiguardian-api/1.1.0/apiguardian-api-1.1.0.jar:/Users/jaston/.m2/repository/org/opentest4j/opentest4j/1.2.0/opentest4j-1.2.0.jar:/Users/jaston/.m2/repository/org/junit/platform/junit-platform-commons/1.5.2/junit-platform-commons-1.5.2.jar:/Users/jaston/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.5.2/junit-jupiter-engine-5.5.2.jar:/Users/jaston/.m2/repository/org/junit/platform/junit-platform-engine/1.5.2/junit-platform-engine-1.5.2.jar:"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="/Users/jaston"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2022-08-12"/>
+    <property name="java.home" value="/Library/Java/JavaVirtualMachines/temurin-11.jdk/Contents/Home"/>
+    <property name="file.separator" value="/"/>
+    <property name="style.color" value="always"/>
+    <property name="basedir" value="/Users/jaston/IdeaProjects/crux"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.awt.graphicsenv" value="sun.awt.CGraphicsEnvironment"/>
+    <property name="surefire.real.class.path" value="/Users/jaston/IdeaProjects/crux/target/surefire/surefirebooter16715624497581328353.jar"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="ftp.nonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
+    <property name="java.runtime.version" value="11.0.16.1+1"/>
+    <property name="user.name" value="jaston"/>
+    <property name="path.separator" value=":"/>
+    <property name="os.version" value="14.6.1"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="Temurin-11.0.16.1+1"/>
+    <property name="maven.ext.class.path" value="/Applications/IntelliJ IDEA.app/Contents/plugins/maven/lib/maven-event-listener.jar"/>
+    <property name="localRepository" value="/Users/jaston/.m2/repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
+    <property name="java.io.tmpdir" value="/var/folders/1w/b279kdb96rzfp5xcl83z1yg40000gn/T/"/>
+    <property name="idea.version" value="2025.3.1.1"/>
+    <property name="java.version" value="11.0.16.1"/>
+    <property name="user.dir" value="/Users/jaston/IdeaProjects/crux"/>
+    <property name="os.arch" value="x86_64"/>
+    <property name="jansi.passthrough" value="true"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="java.awt.printerjob" value="sun.lwawt.macosx.CPrinterJob"/>
+    <property name="sun.os.patch.level" value="unknown"/>
+    <property name="java.library.path" value="/Users/jaston/Library/Java/Extensions:/Library/Java/Extensions:/Network/Library/Java/Extensions:/System/Library/Java/Extensions:/usr/lib/java:."/>
+    <property name="java.vm.info" value="mixed mode"/>
+    <property name="java.vendor" value="Eclipse Adoptium"/>
+    <property name="java.vm.version" value="11.0.16.1+1"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeBig"/>
+    <property name="maven.repo.local" value="/Users/jaston/.m2/repository"/>
+    <property name="java.class.version" value="55.0"/>
+    <property name="socksNonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
+  </properties>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.09"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.015"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.042"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.007"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.006"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.016"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.006"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.008"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.012"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.007"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.006"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.005"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.009"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.006"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.005"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.004"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.017"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.006"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.005"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.004"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.002"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.006"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.003"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.003"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.002"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.004"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.005"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.002"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.004"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.003"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.009"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.003"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.003"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.006"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.004"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.003"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.002"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.01"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.012"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.006"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.004"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.003"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.002"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.001"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.003"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.009"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.002"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.001"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.002"/>
+  <testcase name="parseTree" classname="crux.CompilerStageTests" time="0.007"/>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.018">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.002">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.003">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.002">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.002">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.002">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.004">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.002">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.005">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.003">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.002">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.002">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.002">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.002">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.002">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.003">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.002">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.002">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.003">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.002">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.003">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$emulateIR$7(CompilerStageTests.java:222)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0.003">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0.002">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0.003">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0.002">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0.002">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0.003">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0.002">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0.002">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0.002">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0.004">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0.002">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0.002">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0.002">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0.002">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="ast" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$ast$3(CompilerStageTests.java:124)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0.02">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0.006">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0.005">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0.002">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0.002">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0.002">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0.002">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0.002">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0.002">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0.003">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0.002">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0.002">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0.002">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0.002">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0.018">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0.012">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0.004">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0.004">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0.003">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="typeCheck" classname="crux.CompilerStageTests" time="0.001">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.NullPointerException
+	at crux.CompilerStageTests.lambda$typeCheck$5(CompilerStageTests.java:172)
+Caused by: java.lang.NullPointerException
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.579">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.229">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.226">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.227">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.235">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.237">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.233">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.229">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.235">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.222">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.221">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.265">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.254">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.22">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.222">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.219">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.221">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.219">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.222">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.22">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.219">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.22">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.217">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.229">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.227">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.22">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.227">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.223">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.221">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.219">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.222">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.219">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.227">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.24">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.227">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.235">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.228">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.242">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.235">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.218">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.222">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.233">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.223">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.217">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.221">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.219">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.222">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.214">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.216">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.22">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:290)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+</testsuite>
