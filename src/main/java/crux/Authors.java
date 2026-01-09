@@ -12,8 +12,8 @@ final class Author {
   final String uciNetId;
 
   Author(String name, String studentId, String uciNetId) {
-    this.name = name;
-    this.studentId = studentId;
-    this.uciNetId = uciNetId;
+    this.name = "Jaston Patao";
+    this.studentId = "51006094";
+    this.uciNetId = "jpatao";
   }
 }
