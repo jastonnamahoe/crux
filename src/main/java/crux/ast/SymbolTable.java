@@ -7,6 +7,7 @@ import crux.ast.types.*;
 import java.io.PrintStream;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -84,7 +85,13 @@ public final class SymbolTable {
 
   SymbolTable(PrintStream err) {
     this.err = err;
-    // Add global scope built-in functions
+    symbolScopes.add(new HashMap<>());
+    symbolScopes.get(0).put("printInt", new Symbol("printInt", new FuncType(new TypeList(List.of(new IntType())), new VoidType())));
+    symbolScopes.get(0).put("printChar", new Symbol("printChar", new FuncType(new TypeList(List.of(new IntType())), new VoidType())));
+    symbolScopes.get(0).put("println", new Symbol("println", new FuncType(new TypeList(List.of()), new VoidType())));
+    symbolScopes.get(0).put("printBool", new Symbol("printBool", new FuncType(new TypeList(List.of(new BoolType())), new VoidType())));
+    symbolScopes.get(0).put("readInt", new Symbol("readInt", new FuncType(new TypeList(List.of()), new IntType())));
+    symbolScopes.get(0).put("readChar", new Symbol("readChar", new FuncType(new TypeList(List.of()), new IntType())));
   }
 
   boolean hasEncounteredError() {
@@ -95,20 +102,34 @@ public final class SymbolTable {
    * Called to tell symbol table we entered a new scope.
    */
 
-  void enter() {}
+  void enter() {
+    symbolScopes.add(new HashMap<>());
+  }
 
   /**
    * Called to tell symbol table we are exiting a scope.
    */
 
-  void exit() {}
+  void exit() {
+    if (!symbolScopes.isEmpty()) {
+      symbolScopes.remove(symbolScopes.size() - 1);
+    }
+  }
 
   /**
    * Insert a symbol to the table at the most recent scope. if the name already exists in the
    * current scope that's a declareation error.
    */
   Symbol add(Position pos, String name, Type type) {
-    return null;
+    Map<String, Symbol> currScope = symbolScopes.get(symbolScopes.size() - 1);
+    if (currScope.containsKey(name)) {
+      err.printf("DeclareSymbolError%s[Symbol %s already declared in this scope.]%n", pos, name);
+      encounteredError = true;
+      return new Symbol(name, "DeclareSymbolError");
+    }
+    Symbol symbol = new Symbol(name, type);
+    currScope.put(name, symbol);
+    return symbol;
   }
 
   /**
@@ -130,6 +151,12 @@ public final class SymbolTable {
    * Try to find a symbol in the table starting form the most recent scope.
    */
   private Symbol find(String name) {
+    for (int i = symbolScopes.size() - 1; i >= 0; i--) {
+      Symbol s = symbolScopes.get(i).get(name);
+      if (s != null) {
+        return s;
+      }
+    }
     return null;
   }
 }

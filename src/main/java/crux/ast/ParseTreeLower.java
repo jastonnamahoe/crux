@@ -1,6 +1,7 @@
 package crux.ast;
 
 import crux.ast.OperationExpression.Operation;
+import crux.ir.insts.CallInst;
 import crux.pt.CruxBaseVisitor;
 import crux.pt.CruxParser;
 import crux.ast.types.*;
@@ -49,7 +50,11 @@ public final class ParseTreeLower {
    */
 
   public DeclarationList lower(CruxParser.ProgramContext program) {
-    return null;
+    List<Declaration> decls = new ArrayList<>();
+    for (CruxParser.DeclContext declCtx : program.declList().decl()) {
+      decls.add(declVisitor.visit(declCtx));
+    }
+    return new DeclarationList(makePosition(program), decls);
   }
 
   /**
@@ -58,8 +63,13 @@ public final class ParseTreeLower {
    * @return a {@link StatementList} AST object.
    */
 
-  // private StatementList lower(CruxParser.StmtListContext stmtList) {
-  // }
+  private StatementList lower(CruxParser.StmtListContext stmtList) {
+    List<Statement> stmts = new ArrayList<>();
+    for (CruxParser.StmtContext stmtCtx : stmtList.stmt()) {
+      stmts.add(stmtVisitor.visit(stmtCtx));
+    }
+    return new StatementList(makePosition(stmtList), stmts);
+  }
 
 
   /**
@@ -67,8 +77,12 @@ public final class ParseTreeLower {
    *
    * @return a {@link StatementList} AST object.
    */
-  // private StatementList lower(CruxParser.StmtBlockContext stmtBlock) {
-  // }
+  private StatementList lower(CruxParser.StmtBlockContext stmtBlock) {
+    symTab.enter();
+    StatementList stmts = lower(stmtBlock.stmtList());
+    symTab.exit();
+    return stmts;
+  }
 
   /**
    * A parse tree visitor to create AST nodes derived from {@link Declaration}
@@ -80,8 +94,26 @@ public final class ParseTreeLower {
      * @return an AST {@link VariableDeclaration}
      */
 
-    // @Override
-    // public VariableDeclaration visitVarDecl(CruxParser.VarDeclContext ctx) {}
+    @Override
+    public VariableDeclaration visitVarDecl(CruxParser.VarDeclContext ctx) {
+      String name = ctx.Identifier().getText();
+      Type type;
+      switch (ctx.type().getText()) {
+        case "int":
+          type = new IntType();
+          break;
+        case "bool":
+          type = new BoolType();
+          break;
+        case "void":
+          type = new VoidType();
+          break;
+        default:
+          throw new RuntimeException("Unknown type" + ctx.type().getText());
+      }
+      Symbol symbol = symTab.add(makePosition(ctx), name, type);
+      return new VariableDeclaration(makePosition(ctx), symbol);
+    }
 
 
     /**
@@ -89,8 +121,24 @@ public final class ParseTreeLower {
      *
      * @return an AST {@link ArrayDeclaration}
      */
-    // @Override
-    // public Declaration visitArrayDecl(CruxParser.ArrayDeclContext ctx) {}
+    @Override
+    public Declaration visitArrayDecl(CruxParser.ArrayDeclContext ctx) {
+      String name = ctx.Identifier().getText();
+      int size = Integer.parseInt(ctx.Integer().getText());
+      Type type;
+      switch (ctx.type().getText()) {
+        case "int":
+          type = new IntType();
+          break;
+        case "bool":
+          type = new BoolType();
+          break;
+        default:
+          throw new RuntimeException("Unknown type: " + ctx.type().getText());
+      }
+      Symbol symbol = symTab.add(makePosition(ctx), name, type);
+      return new ArrayDeclaration(makePosition(ctx), symbol);
+    }
 
 
     /**
@@ -98,8 +146,42 @@ public final class ParseTreeLower {
      *
      * @return an AST {@link FunctionDefinition}
      */
-    // @Override
-    // public Declaration visitFuncDef(CruxParser.FuncDefContext ctx) {}
+    @Override
+    public Declaration visitFuncDef(CruxParser.FuncDefContext ctx) {
+      List<Type> paramTypes = new ArrayList<>();
+      for (CruxParser.ParamContext p : ctx.paramList().param()) {
+        switch (p.type().getText()) {
+          case "int":
+            paramTypes.add(new IntType());
+            break;
+          case "bool":
+            paramTypes.add(new BoolType());
+            break;
+          default: throw new RuntimeException("Unknown Type: " + p.type().getText());
+        }
+      }
+      Type returnType = new VoidType();
+      if (ctx.ARROW() != null) {
+        switch (ctx.type().getText()) {
+          case "int": returnType = new IntType(); break;
+          case "bool": returnType = new BoolType(); break;
+          case "void": returnType = new VoidType(); break;
+          default: throw new RuntimeException("Unknown Type: " + ctx.type().getText());
+        }
+      }
+      FuncType funcType = new FuncType(new TypeList(paramTypes), returnType);
+      Symbol funcSym = symTab.add(makePosition(ctx), ctx.Identifier().getText(), funcType);
+      symTab.enter();
+      List<Symbol> paramSyms = new ArrayList<>();
+      for (int i = 0; i < ctx.paramList().param().size(); i++) {
+        CruxParser.ParamContext p = ctx.paramList().param(i);
+        Symbol paramSym = symTab.add(makePosition(p), p.Identifier().getText(), paramTypes.get(i));
+        paramSyms.add(paramSym);
+      }
+      StatementList body = lower(ctx.stmtBlock());
+      symTab.exit();
+      return new FunctionDefinition(makePosition(ctx), funcSym, paramSyms, body);
+    }
   }
 
 
@@ -116,24 +198,34 @@ public final class ParseTreeLower {
      *
      * @return an AST {@link VariableDeclaration}
      */
-    // @Override
-    // public Statement visitVarDecl(CruxParser.VarDeclContext ctx) {}
+    @Override
+    public Statement visitVarDecl(CruxParser.VarDeclContext ctx) {
+      return declVisitor.visitVarDecl(ctx);
+    }
 
     /**
      * Visit a parse tree assignment stmt and create an AST {@link Assignment}
      *
      * @return an AST {@link Assignment}
      */
-    // @Override
-    // public Statement visitAssignStmt(CruxParser.AssignStmtContext ctx) {}
+    @Override
+    public Statement visitAssignStmt(CruxParser.AssignStmtContext ctx) {
+      Expression destination = exprVisitor.visit(ctx.designator());
+      Expression source = exprVisitor.visit(ctx.expr0());
+      return new Assignment(makePosition(ctx), destination, source);
+    }
 
     /**
      * Visit a parse tree assignment stmt with no semicolon and create an AST {@link Assignment}
      *
      * @return an AST {@link Assignment}
      */
-    // @Override
-    // public Statement visitAssignStmtNoSemi(CruxParser.AssignStmtNoSemiContext ctx) {}
+    @Override
+    public Statement visitAssignStmtNoSemi(CruxParser.AssignStmtNoSemiContext ctx) {
+      Expression destination = exprVisitor.visit(ctx.designator());
+      Expression source = exprVisitor.visit(ctx.expr0());
+      return new Assignment(makePosition(ctx), destination, source);
+    }
 
     /**
      * Visit a parse tree call stmt and create an AST {@link FuncCall}. Since {@link FuncCall} is
@@ -142,8 +234,10 @@ public final class ParseTreeLower {
      *
      * @return an AST {@link FuncCall}
      */
-    // @Override
-    // public Statement visitCallStmt(CruxParser.CallStmtContext ctx) {}
+    @Override
+    public Statement visitCallStmt(CruxParser.CallStmtContext ctx) {
+      return (Statement) exprVisitor.visitCallExpr(ctx.callExpr());
+    }
 
     /**
      * Visit a parse tree if-else branch and create an AST {@link IfElseBranch}. The template code
@@ -152,8 +246,13 @@ public final class ParseTreeLower {
      *
      * @return an AST {@link IfElseBranch}
      */
-    // @Override
-    // public Statement visitIfStmt(CruxParser.IfStmtContext ctx) {}
+    @Override
+    public Statement visitIfStmt(CruxParser.IfStmtContext ctx) {
+      Expression condition = exprVisitor.visit(ctx.expr0());
+      StatementList thenBlock = lower(ctx.stmtBlock(0));
+      StatementList elseBlock = (ctx.ELSE() != null) ? lower(ctx.stmtBlock(1)) : new StatementList(makePosition(ctx), List.of());
+      return new IfElseBranch(makePosition(ctx), condition, thenBlock, elseBlock);
+    }
 
     /**
      * Visit a parse tree for for loop and create an AST {@link ForLoop}. You're going to use a
@@ -162,8 +261,23 @@ public final class ParseTreeLower {
      *
      * @return an AST {@link ForLoop}
      */
-    // @Override
-    // public Statement visitForStmt(CruxParser.ForStmtContext ctx) {}
+    @Override
+    public Statement visitForStmt(CruxParser.ForStmtContext ctx) {
+      Statement initialization = null;
+      if (ctx.assignStmt() != null) {
+        initialization = visitAssignStmt(ctx.assignStmt());
+      }
+      Expression condition = null;
+      if (ctx.expr0() != null) {
+        condition = exprVisitor.visit(ctx.expr0());
+      }
+      Statement increment = null;
+      if (ctx.assignStmtNoSemi() != null) {
+        increment = visitAssignStmtNoSemi(ctx.assignStmtNoSemi());
+      }
+      StatementList body = lower(ctx.stmtBlock());
+      return new ForLoop(makePosition(ctx), initialization, condition, increment, body);
+    }
 
     /**
      * Visit a parse tree return stmt and create an AST {@link Return}. Here we show a simple
@@ -171,20 +285,27 @@ public final class ParseTreeLower {
      *
      * @return an AST {@link Return}
      */
-    // @Override
-    // public Statement visitReturnStmt(CruxParser.ReturnStmtContext ctx) {}
+    @Override
+    public Statement visitReturnStmt(CruxParser.ReturnStmtContext ctx) {
+      Expression value = exprVisitor.visit(ctx.expr0());
+      return new Return(makePosition(ctx), value);
+    }
 
     /**
      * Creates a Break node
      */
-    // @Override
-    // public Statement visitBreakStmt(CruxParser.BreakStmtContext ctx) {}
+    @Override
+    public Statement visitBreakStmt(CruxParser.BreakStmtContext ctx) {
+      return new Break(makePosition(ctx));
+    }
 
     /**
      * Creates a Continue node
      */
-    // @Override
-    // public Statement visitContinueStmt(CruxParser.ContinueStmtContext ctx) {}
+    @Override
+    public Statement visitContinueStmt(CruxParser.ContinueStmtContext ctx) {
+      return new Continue(makePosition(ctx));
+    }
   }
 
   private final class ExprVisitor extends CruxBaseVisitor<Expression> {
@@ -192,47 +313,137 @@ public final class ParseTreeLower {
      * Parse Expr0 to OperationExpression Node Parsing the expr should be exactly as described in
      * the grammer
      */
-    // @Override
-    // public Expression visitExpr0(CruxParser.Expr0Context ctx) {}
+    @Override
+    public Expression visitExpr0(CruxParser.Expr0Context ctx) {
+      Expression lhs = visit(ctx.expr1(0));
+      if (ctx.op0() != null) {
+        Operation op;
+        switch (ctx.op0().getText()) {
+          case "==": op = Operation.EQ; break;
+          case "!=": op = Operation.NE; break;
+          case ">": op = Operation.GT; break;
+          case "<": op = Operation.LT; break;
+          case ">=": op = Operation.GE; break;
+          case "<=": op = Operation.LE; break;
+          default: throw new RuntimeException("Unknown operator: " + ctx.op0().getText());
+        }
+        Expression rhs = visit(ctx.expr1(1));
+        return new OperationExpression(makePosition(ctx), op, lhs, rhs);
+      } else {
+        return lhs;
+      }
+    }
 
     /**
      * Parse Expr1 to OperationExpression Node Parsing the expr should be exactly as described in
      * the grammer
      */
-    // @Override
-    // public Expression visitExpr1(CruxParser.Expr1Context ctx) {}
+    @Override
+    public Expression visitExpr1(CruxParser.Expr1Context ctx) {
+      if (ctx.op1() == null) {
+        return visit(ctx.expr2());
+      }
+      Expression lhs = visit(ctx.expr1());
+      Expression rhs = visit(ctx.expr2());
+      Operation op;
+      switch (ctx.op1().getText()) {
+        case "+": op = Operation.ADD; break;
+        case "-": op = Operation.SUB; break;
+        case "or": op = Operation.LOGIC_OR; break;
+        default: throw new RuntimeException("Unknown operator: " + ctx.op1().getText());
+      }
+      return new OperationExpression(makePosition(ctx), op, lhs, rhs);
+    }
 
     /**
      * Parse Expr2 to OperationExpression Node Parsing the expr should be exactly as described in
      * the grammer
      */
-    // @Override
-    // public Expression visitExpr2(CruxParser.Expr2Context ctx) {}
+    @Override
+    public Expression visitExpr2(CruxParser.Expr2Context ctx) {
+      if (ctx.op2() == null) {
+        return visit(ctx.expr3());
+      }
+      Expression lhs = visit(ctx.expr2());
+      Expression rhs = visit(ctx.expr3());
+      Operation op;
+      switch (ctx.op2().getText()) {
+        case "*": op = Operation.MULT; break;
+        case "/": op = Operation.DIV; break;
+        case "and": op = Operation.LOGIC_AND; break;
+        default: throw new RuntimeException("Unknown operator: " + ctx.op2().getText());
+      }
+      return new OperationExpression(makePosition(ctx), op, lhs, rhs);
+    }
 
     /**
      * Parse Expr3 to OperationExpression Node Parsing the expr should be exactly as described in
      * the grammer
      */
-    // @Override
-    // public Expression visitExpr3(CruxParser.Expr3Context ctx) {}
+    @Override
+    public Expression visitExpr3(CruxParser.Expr3Context ctx) {
+      if (ctx.NOT() != null) {
+        Expression expr = visit(ctx.expr3());
+        return new OperationExpression(makePosition(ctx), Operation.LOGIC_NOT, expr, null);
+      }
+      if (ctx.OPEN_PAREN() != null) {
+        return visit(ctx.expr0());
+      }
+      if (ctx.designator() != null) {
+        return exprVisitor.visitDesignator(ctx.designator());
+      }
+      if (ctx.callExpr() != null) {
+        return exprVisitor.visitCallExpr(ctx.callExpr());
+      }
+      if (ctx.literal() != null) {
+        return visitLiteral(ctx.literal());
+      }
+      throw new RuntimeException(("Unknown expr3: " + ctx.getText()));
+    }
 
     /**
      * Create an Call Node
      */
-    // @Override
-    // public FuncCall visitCallExpr(CruxParser.CallExprContext ctx) {}
+    @Override
+    public FuncCall visitCallExpr(CruxParser.CallExprContext ctx) {
+      SymbolTable.Symbol callee = symTab.lookup(makePosition(ctx), ctx.Identifier().getText());
+      List<Expression> args = new ArrayList<>();
+      if (ctx.exprList() != null) {
+        for (CruxParser.Expr0Context exprCtx : ctx.exprList().expr0()) {
+          args.add(visit(exprCtx));
+        }
+      }
+      return new FuncCall(makePosition(ctx), callee, args);
+    }
 
     /**
      * visitDesignator will check for a name or ArrayAccess FYI it should account for the case when
      * the designator was dereferenced
      */
-    // @Override
-    // public Expression visitDesignator(CruxParser.DesignatorContext ctx) {}
+    @Override
+    public Expression visitDesignator(CruxParser.DesignatorContext ctx) {
+      SymbolTable.Symbol symbol = symTab.lookup(makePosition(ctx), ctx.Identifier().getText());
+      if (ctx.OPEN_BRACKET() != null) {
+        Expression indexExpr = visit(ctx.expr0());
+        return new ArrayAccess(makePosition(ctx), symbol, indexExpr);
+      }
+      return new VariableAccess(makePosition(ctx), symbol);
+    }
 
     /**
      * Create an Literal Node
      */
-    // @Override
-    // public Expression visitLiteral(CruxParser.LiteralContext ctx) {}
+    @Override
+    public Expression visitLiteral(CruxParser.LiteralContext ctx) {
+      if (ctx.Integer() != null) {
+        int value = Integer.parseInt(ctx.Integer().getText());
+        return new LiteralInteger(makePosition(ctx), value);
+      } else if (ctx.True() != null) {
+        return new LiteralBoolean(makePosition(ctx), true);
+      } else if (ctx.False() != null) {
+        return new LiteralBoolean(makePosition(ctx), false);
+      }
+      throw new RuntimeException("Unknown literal: " + ctx.getText());
+    }
   }
 }
