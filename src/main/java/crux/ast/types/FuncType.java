@@ -55,4 +55,9 @@ public final class FuncType extends Type implements java.io.Serializable {
     }
     return ret;
   }
+
+  @Override
+  public Type assign(Type that) {
+    return new ErrorType("cannot assign to " + this);
+  }
 }

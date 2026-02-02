@@ -15,4 +15,9 @@ public final class VoidType extends Type implements java.io.Serializable {
   public String toString() {
     return "void";
   }
+
+  @Override
+  public Type assign(Type that) {
+    return new ErrorType("cannot assign to " + this);
+  }
 }

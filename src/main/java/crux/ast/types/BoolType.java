@@ -45,4 +45,12 @@ public final class BoolType extends Type implements java.io.Serializable {
     }
     return super.compare(that);
   }
+
+  @Override
+  public Type assign(Type that) {
+    if (that instanceof BoolType) {
+      return this;
+    }
+    return new ErrorType("cannot assign " + that + " to bool");
+  }
 }

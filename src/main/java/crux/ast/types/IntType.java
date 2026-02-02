@@ -56,4 +56,12 @@ public final class IntType extends Type implements java.io.Serializable {
     }
     return super.compare(that);
   }
+
+  @Override
+  public Type assign(Type that) {
+    if (that instanceof IntType) {
+      return this;
+    }
+    return new ErrorType("cannot assign " + that + " to int");
+  }
 }

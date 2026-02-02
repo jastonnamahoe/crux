@@ -112,6 +112,7 @@ crux/ast/Declaration.class
 crux/pt/CruxParser$Expr0Context.class
 crux/ast/ArrayAccess.class
 crux/pt/CruxParser$AssignStmtContext.class
+crux/ast/types/TypeChecker$1.class
 crux/Author.class
 crux/backend/CodeGen.class
 crux/ast/Assignment.class

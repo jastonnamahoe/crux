@@ -40,4 +40,16 @@ public final class ArrayType extends Type implements java.io.Serializable {
     }
     return super.index(that);
   }
+
+  @Override
+  public Type assign(Type that) {
+    if (!(that instanceof ArrayType)) {
+      return new ErrorType("cannot assign non-array type " + that + " to array");
+    }
+    ArrayType arrThat = (ArrayType) that;
+    if (!this.getBase().equivalent(arrThat.getBase()) || this.getExtent() != arrThat.getExtent()) {
+      return new ErrorType("array type mismatch: " + this + " vs " + arrThat);
+    }
+    return this;
+  }
 }
