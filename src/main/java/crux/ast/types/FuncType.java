@@ -33,4 +33,26 @@ public final class FuncType extends Type implements java.io.Serializable {
   public String toString() {
     return "func(" + args + "):" + ret;
   }
+
+  @Override
+  public Type call(Type actualArgs) {
+    if (!(actualArgs instanceof TypeList)) {
+      return super.call(actualArgs);
+    }
+    TypeList callArgs = (TypeList) actualArgs;
+    var expectedIt = args.iterator();
+    var actualIt = callArgs.iterator();
+
+    for (; expectedIt.hasNext() && actualIt.hasNext();) {
+      Type expected = expectedIt.next();
+      Type actual = actualIt.next();
+      if (!expected.equivalent(actual)) {
+        return new ErrorType("type mismatch for function argument: expected " + expected + ", got " + actual);
+      }
+    }
+    if (expectedIt.hasNext() || actualIt.hasNext()) {
+      return new ErrorType("argument count mismatch for function call");
+    }
+    return ret;
+  }
 }

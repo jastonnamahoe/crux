@@ -25,11 +25,19 @@ public final class ArrayType extends Type implements java.io.Serializable {
 
   @Override
   public boolean equivalent(Type that) {
-    throw new UnsupportedOperationException("Unimplemented");
+    return that instanceof ArrayType;
   }
 
   @Override
   public String toString() {
     return String.format("array[%d,%s]", extent, base);
+  }
+
+  @Override
+  public Type index(Type that) {
+    if (that instanceof IntType) {
+      return base;
+    }
+    return super.index(that);
   }
 }

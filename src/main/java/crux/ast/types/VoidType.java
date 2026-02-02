@@ -8,7 +8,7 @@ public final class VoidType extends Type implements java.io.Serializable {
 
   @Override
   public boolean equivalent(Type that) {
-    throw new UnsupportedOperationException("Unimplemented");
+    return that instanceof VoidType;
   }
 
   @Override

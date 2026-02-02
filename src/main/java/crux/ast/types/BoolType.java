@@ -9,11 +9,40 @@ public final class BoolType extends Type implements java.io.Serializable {
 
   @Override
   public boolean equivalent(Type that) {
-    throw new UnsupportedOperationException("Unimplemented");
+    return that instanceof BoolType;
   }
 
   @Override
   public String toString() {
     return "bool";
+  }
+
+  @Override
+  public Type and(Type that) {
+    if (that instanceof BoolType) {
+      return new BoolType();
+    }
+    return super.and(that);
+  }
+
+  @Override
+  public Type or(Type that) {
+    if (that instanceof BoolType) {
+      return new BoolType();
+    }
+    return super.or(that);
+  }
+
+  @Override
+  public Type not() {
+    return new BoolType();
+  }
+
+  @Override
+  public Type compare(Type that) {
+    if (that instanceof BoolType) {
+      return new BoolType();
+    }
+    return super.compare(that);
   }
 }

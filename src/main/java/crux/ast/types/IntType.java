@@ -9,11 +9,51 @@ public final class IntType extends Type implements java.io.Serializable {
 
   @Override
   public boolean equivalent(Type that) {
-    throw new UnsupportedOperationException("Unimplemented");
+    return that instanceof IntType;
   }
 
   @Override
   public String toString() {
     return "int";
+  }
+
+  @Override
+  public Type add(Type that) {
+    if (that instanceof IntType) {
+      return new IntType();
+    }
+    return super.add(that);
+  }
+
+  @Override
+  public Type sub(Type that) {
+    if (that instanceof IntType) {
+      return new IntType();
+    }
+    return super.sub(that);
+  }
+
+  @Override
+  public Type mul(Type that) {
+    if (that instanceof IntType) {
+      return new IntType();
+    }
+    return super.mul(that);
+  }
+
+  @Override
+  public Type div(Type that) {
+    if (that instanceof IntType) {
+      return new IntType();
+    }
+    return super.div(that);
+  }
+
+  @Override
+  public Type compare(Type that) {
+    if (that instanceof IntType) {
+      return new BoolType();
+    }
+    return super.compare(that);
   }
 }

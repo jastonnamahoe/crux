@@ -136,7 +136,8 @@ public final class ParseTreeLower {
         default:
           throw new RuntimeException("Unknown type: " + ctx.type().getText());
       }
-      Symbol symbol = symTab.add(makePosition(ctx), name, type);
+      Type arrayType = new ArrayType(size, type);
+      Symbol symbol = symTab.add(makePosition(ctx), name, arrayType);
       return new ArrayDeclaration(makePosition(ctx), symbol);
     }
 
