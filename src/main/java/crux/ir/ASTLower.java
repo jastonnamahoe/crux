@@ -6,10 +6,7 @@ import crux.ast.traversal.NodeVisitor;
 import crux.ast.types.*;
 import crux.ir.insts.*;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 class InstPair {
   Instruction start;
@@ -31,6 +28,9 @@ public final class ASTLower implements NodeVisitor<InstPair> {
   private Function mCurrentFunction = null;
 
   private Map<Symbol, LocalVar> mCurrentLocalVarMap = null;
+
+  private Instruction mBreakTarget = null;
+  private Instruction mContinueTarget = null;
 
   /**
    * A constructor to initialize member variables
@@ -88,7 +88,7 @@ public final class ASTLower implements NodeVisitor<InstPair> {
       if (first == null) {
         first = curr;
       }
-      if (last != null && last.end != null) {
+      if (last != null && last.end != null && !(last.end instanceof ReturnInst)) {
         last.end.setNext(0, curr.start);
       }
       last = curr;
@@ -107,7 +107,7 @@ public final class ASTLower implements NodeVisitor<InstPair> {
       LocalVar var = mCurrentFunction.getTempVar(sym.getType());
       mCurrentLocalVarMap.put(sym, var);
     } else {
-      GlobalDecl gd = new GlobalDecl(sym, IntegerConstant.get(mCurrentProgram, 1L));
+      GlobalDecl gd = new GlobalDecl(sym, IntegerConstant.get(mCurrentProgram, 0L));
       mCurrentProgram.addGlobalVar(gd);
     }
     return null;
@@ -126,7 +126,13 @@ public final class ASTLower implements NodeVisitor<InstPair> {
       Type type = sym.getType();
       long size = 1L;
       if (type instanceof ArrayType) {
-        size = ((ArrayType) type).getExtent();
+        ArrayType arr = (ArrayType) type;
+        long extent = arr.getExtent();
+        long elemSize = 1L;
+        size = extent * elemSize;
+        IntegerConstant numElements = IntegerConstant.get(mCurrentProgram, size);
+        GlobalDecl gd = new GlobalDecl(sym, numElements);
+        mCurrentProgram.addGlobalVar(gd);
       }
       IntegerConstant numElements = IntegerConstant.get(mCurrentProgram, size);
       GlobalDecl gd = new GlobalDecl(sym, numElements);
@@ -143,12 +149,11 @@ public final class ASTLower implements NodeVisitor<InstPair> {
   public InstPair visit(VariableAccess name) {
     Symbol sym = name.getSymbol();
     if (mCurrentLocalVarMap.containsKey(sym)) {
-      LocalVar var = mCurrentLocalVarMap.get(sym);
       NopInst nop = new NopInst();
-      return new InstPair(nop, nop, var);
+      return new InstPair(nop, nop, mCurrentLocalVarMap.get(sym));
     }
     AddressVar addr = mCurrentFunction.getTempAddressVar(sym.getType());
-    AddressAt addressAt = new AddressAt(addr, sym, null);
+    AddressAt addressAt = new AddressAt(addr, sym);
     LocalVar temp = mCurrentFunction.getTempVar(sym.getType());
     LoadInst load = new LoadInst(temp, addr);
     addressAt.setNext(0, load);
@@ -161,35 +166,51 @@ public final class ASTLower implements NodeVisitor<InstPair> {
    */
   @Override
   public InstPair visit(Assignment assignment) {
-    InstPair rhs = assignment.getValue().accept(this);
-    Value rhsVal = rhs.value;
     Expression location = assignment.getLocation();
     if (location instanceof VariableAccess) {
+      InstPair rhs = assignment.getValue().accept(this);
+      Value rhsVal = rhs.value;
+      if (!(rhsVal instanceof LocalVar)) {
+        LocalVar temp = mCurrentFunction.getTempVar(rhsVal.getType());
+        CopyInst copy = new CopyInst(temp, rhsVal);
+        rhs.end.setNext(0, copy);
+        rhs.end = copy;
+        rhsVal = temp;
+      }
       Symbol sym = ((VariableAccess) location).getSymbol();
       if (mCurrentLocalVarMap.containsKey(sym)) {
         LocalVar localVar = mCurrentLocalVarMap.get(sym);
         CopyInst copy = new CopyInst(localVar, rhsVal);
         rhs.end.setNext(0, copy);
         return new InstPair(rhs.start, copy, null);
-      } else {
-        AddressVar addr = mCurrentFunction.getTempAddressVar(sym.getType());
-        AddressAt addressAt = new AddressAt(addr, sym, null);
-        StoreInst store = new StoreInst((LocalVar) rhsVal, addr);
-        rhs.end.setNext(0, addressAt);
-        addressAt.setNext(0, store);
-        return new InstPair(rhs.start, store, null);
       }
-    } else if (location instanceof ArrayAccess) {
-      ArrayAccess arrayAccess = (ArrayAccess) location;
-      Symbol sym = arrayAccess.getBase();
-      InstPair indexPair = arrayAccess.getIndex().accept(this);
+
       AddressVar addr = mCurrentFunction.getTempAddressVar(sym.getType());
-      AddressAt addressAt = new AddressAt(addr, sym, (LocalVar) indexPair.value);
+      AddressAt addressAt = new AddressAt(addr, sym);
       StoreInst store = new StoreInst((LocalVar) rhsVal, addr);
-      rhs.end.setNext(0, indexPair.start);
-      indexPair.end.setNext(0, addressAt);
+      rhs.end.setNext(0, addressAt);
       addressAt.setNext(0, store);
       return new InstPair(rhs.start, store, null);
+    } else if (location instanceof ArrayAccess) {
+      ArrayAccess arrayAccess = (ArrayAccess) location;
+      InstPair indexPair = arrayAccess.getIndex().accept(this);
+      InstPair rhs = assignment.getValue().accept(this);
+      Value rhsVal = rhs.value;
+      if (!(rhsVal instanceof LocalVar)) {
+        LocalVar temp = mCurrentFunction.getTempVar(rhsVal.getType());
+        CopyInst copy = new CopyInst(temp, rhsVal);
+        rhs.end.setNext(0, copy);
+        rhs.end = copy;
+        rhsVal = temp;
+      }
+      Symbol sym = arrayAccess.getBase();
+      AddressVar addr = mCurrentFunction.getTempAddressVar(sym.getType());
+      AddressAt addressAt = new AddressAt(addr, sym, (LocalVar) indexPair.value);
+      indexPair.end.setNext(0, rhs.start);
+      rhs.end.setNext(0, addressAt);
+      StoreInst store = new StoreInst((LocalVar) rhsVal, addr);
+      addressAt.setNext(0, store);
+      return new InstPair(indexPair.start, store,null);
     }
     throw new RuntimeException("Unknown assignment location type");
   }
@@ -204,6 +225,7 @@ public final class ASTLower implements NodeVisitor<InstPair> {
     InstPair last = null;
     for (Expression arg : funcCall.getArguments()) {
       InstPair argPair = arg.accept(this);
+      if (argPair == null) continue;
       if (first == null) first = argPair;
       if (last != null) last.end.setNext(0, argPair.start);
       last = argPair;
@@ -216,10 +238,10 @@ public final class ASTLower implements NodeVisitor<InstPair> {
     CallInst call = new CallInst(ret, funcCall.getCallee(), args);
     if (last != null) {
       last.end.setNext(0, call);
+      return new InstPair(first.start, call, ret);
     } else {
-      first = new InstPair(call, call, ret);
+      return new InstPair(call, call, ret);
     }
-    return new InstPair(first.start, call, ret);
   }
 
   /**
@@ -239,6 +261,34 @@ public final class ASTLower implements NodeVisitor<InstPair> {
     lhs.end.setNext(0, rhs.start);
     LocalVar dest = mCurrentFunction.getTempVar(operation.getType());
     Instruction inst;
+    if (operation.getOp() == OperationExpression.Operation.LOGIC_OR) {
+      LocalVar result = mCurrentFunction.getTempVar(operation.getType());
+      JumpInst jump = new JumpInst((LocalVar) lhs.value);
+      lhs.end.setNext(0, jump);
+      CopyInst setTrue = new CopyInst(result, BooleanConstant.get(mCurrentProgram, true));
+      CopyInst setRhs = new CopyInst(result, (LocalVar) rhs.value);
+      NopInst join = new NopInst();
+      jump.setNext(1, setTrue);
+      jump.setNext(0, rhs.start);
+      setTrue.setNext(0, join);
+      rhs.end.setNext(0, setRhs);
+      setRhs.setNext(0, join);
+      return new InstPair(lhs.start, join, result);
+    }
+    if (operation.getOp() == OperationExpression.Operation.LOGIC_AND) {
+      LocalVar result = mCurrentFunction.getTempVar(operation.getType());
+      JumpInst jump = new JumpInst((LocalVar) lhs.value);
+      lhs.end.setNext(0, jump);
+      CopyInst setFalse = new CopyInst(result, BooleanConstant.get(mCurrentProgram, false));
+      CopyInst setRhs = new CopyInst(result, (LocalVar) rhs.value);
+      NopInst join = new NopInst();
+      jump.setNext(1, rhs.start);
+      jump.setNext(0, setFalse);
+      setFalse.setNext(0, join);
+      rhs.end.setNext(0, setRhs);
+      setRhs.setNext(0, join);
+      return new InstPair(lhs.start, join, result);
+    }
     switch (operation.getOp()) {
       case ADD: inst = new BinaryOperator(BinaryOperator.Op.Add, dest, (LocalVar) lhs.value, (LocalVar) rhs.value); break;
       case SUB: inst = new BinaryOperator(BinaryOperator.Op.Sub, dest, (LocalVar) lhs.value, (LocalVar) rhs.value); break;
@@ -264,7 +314,7 @@ public final class ASTLower implements NodeVisitor<InstPair> {
   public InstPair visit(ArrayAccess access) {
     InstPair indexPair = access.getIndex().accept(this);
     Symbol sym = access.getBase();
-    AddressVar addr = mCurrentFunction.getTempAddressVar(sym.getType());
+    AddressVar addr = mCurrentFunction.getTempAddressVar(access.getType());
     AddressAt addressAt = new AddressAt(addr, sym, (LocalVar) indexPair.value);
     LocalVar temp = mCurrentFunction.getTempVar(access.getType());
     LoadInst load = new LoadInst(temp, addr);
@@ -311,7 +361,13 @@ public final class ASTLower implements NodeVisitor<InstPair> {
    */
   @Override
   public InstPair visit(Break brk) {
-    return null;
+    LocalVar cond = mCurrentFunction.getTempVar(new BoolType());
+    BooleanConstant tConst = BooleanConstant.get(mCurrentProgram, true);
+    CopyInst copy = new CopyInst(cond, tConst);
+    JumpInst jump = new JumpInst(cond);
+    copy.setNext(0, jump);
+    jump.setNext(1, mBreakTarget);
+    return new InstPair(copy, jump, null);
   }
 
   /**
@@ -319,7 +375,13 @@ public final class ASTLower implements NodeVisitor<InstPair> {
    */
   @Override
   public InstPair visit(Continue cnt) {
-    return null;
+    LocalVar cond = mCurrentFunction.getTempVar(new BoolType());
+    BooleanConstant tConst = BooleanConstant.get(mCurrentProgram, true);
+    CopyInst copy = new CopyInst(cond, tConst);
+    JumpInst jump = new JumpInst(cond);
+    copy.setNext(0, jump);
+    jump.setNext(1, mContinueTarget);
+    return new InstPair(copy, jump, null);
   }
 
   /**
@@ -327,7 +389,43 @@ public final class ASTLower implements NodeVisitor<InstPair> {
    */
   @Override
   public InstPair visit(IfElseBranch ifElseBranch) {
-    return null;
+    InstPair cond = ifElseBranch.getCondition().accept(this);
+    LocalVar condVal = (LocalVar) cond.value;
+    JumpInst jump = new JumpInst(condVal);
+    cond.end.setNext(0, jump);
+    InstPair thenPair = ifElseBranch.getThenBlock().accept(this);
+    if (thenPair == null) {
+      NopInst nop = new NopInst();
+      thenPair = new InstPair(nop, nop, null);
+    }
+    InstPair elsePair = null;
+    if (ifElseBranch.getElseBlock() != null) {
+      elsePair = ifElseBranch.getElseBlock().accept(this);
+      if (elsePair == null) {
+        NopInst nop = new NopInst();
+        elsePair = new InstPair(nop, nop, null);
+      }
+    } else {
+      NopInst elseNop = new NopInst();
+      elsePair = new InstPair(elseNop, elseNop, null);
+    }
+    NopInst join = new NopInst();
+    jump.setNext(1, thenPair.start);
+    jump.setNext(0, elsePair.start);
+    if (thenPair.end != null && !(thenPair.end instanceof ReturnInst)) {
+      thenPair.end.setNext(0, join);
+    }
+    if (elsePair.end != null && !(elsePair.end instanceof ReturnInst)) {
+      elsePair.end.setNext(0, join);
+    }
+    //return new InstPair(cond.start, join, null);
+    Instruction endInstr = join;
+    boolean thenFallsThrough = thenPair.end != null && !(thenPair.end instanceof ReturnInst);
+    boolean elseFallsThrough = elsePair.end != null && !(elsePair.end instanceof ReturnInst);
+    if (!thenFallsThrough && !elseFallsThrough) {
+      endInstr = null;
+    }
+    return new InstPair(cond.start, endInstr, null);
   }
 
   /**
@@ -335,6 +433,74 @@ public final class ASTLower implements NodeVisitor<InstPair> {
    */
   @Override
   public InstPair visit(ForLoop forLoop) {
-    return null;
+    Instruction oldBreak = mBreakTarget;
+    Instruction oldContinue = mContinueTarget;
+    InstPair initPair = null;
+    if (forLoop.getInitialization() != null) {
+      initPair = forLoop.getInitialization().accept(this);
+    }
+    if (initPair == null) {
+      NopInst nop = new NopInst();
+      initPair = new InstPair(nop, nop, null);
+    }
+    InstPair condPair = null;
+    if (forLoop.getCondition() != null) {
+      condPair = forLoop.getCondition().accept(this);
+    }
+    if (condPair == null) {
+      NopInst nop = new NopInst();
+      condPair = new InstPair(nop, nop, null);
+    }
+    LocalVar condVal;
+    if (condPair.value == null) {
+      condVal = mCurrentFunction.getTempVar(new BoolType());
+      CopyInst cTrue = new CopyInst(condVal, BooleanConstant.get(mCurrentProgram, true));
+      if (condPair.end != null) {
+        condPair.end.setNext(0, cTrue);
+      } else {
+        condPair.start.setNext(0, cTrue);
+      }
+      condPair.end = cTrue;
+    } else {
+      condVal = (LocalVar) condPair.value;
+    }
+    JumpInst jump = new JumpInst(condVal);
+    if (condPair.end != null) {
+      condPair.end.setNext(0, jump);
+    } else {
+      condPair.start.setNext(0, jump);
+    }
+    NopInst exit = new NopInst();
+    mBreakTarget = exit;
+    mContinueTarget = condPair.start;
+    InstPair bodyPair = null;
+    if (forLoop.getBody() != null) {
+      bodyPair = forLoop.getBody().accept(this);
+    }
+    if (bodyPair == null) {
+      NopInst nop = new NopInst();
+      bodyPair = new InstPair(nop, nop, null);
+    }
+    InstPair incPair = null;
+    if (forLoop.getIncrement() != null) {
+      incPair = forLoop.getIncrement().accept(this);
+    }
+    if (incPair ==  null) {
+      NopInst nop = new NopInst();
+      incPair = new InstPair(nop, nop, null);
+    }
+    if (initPair.end != null) initPair.end.setNext(0, condPair.start);
+    jump.setNext(1, bodyPair.start);
+    jump.setNext(0, exit);
+    if (bodyPair.end != null) bodyPair.end.setNext(0, incPair.start);
+    if (incPair.end != null) incPair.end.setNext(0, condPair.start);
+    mBreakTarget = oldBreak;
+    mContinueTarget = oldContinue;
+    Instruction start = (initPair != null) ? initPair.start : condPair.start;
+    Instruction endInstr = exit;
+    if (bodyPair.end instanceof ReturnInst && forLoop.getCondition() == null) {
+      endInstr = null;
+    }
+    return new InstPair(start, endInstr, null);
   }
 }
