@@ -504,3 +504,4 @@ public final class ASTLower implements NodeVisitor<InstPair> {
     return new InstPair(start, endInstr, null);
   }
 }
+
