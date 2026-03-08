@@ -71,6 +71,7 @@ crux/pt/CruxParser$StmtContext.class
 crux/pt/CruxParser$Op2Context.class
 crux/pt/CruxParser$ContinueStmtContext.class
 crux/ast/ParseTreeLower.class
+crux/backend/CodeGen$1.class
 crux/pt/CruxParser$AssignStmtNoSemiContext.class
 crux/ir/Function.class
 crux/ir/insts/CallInst.class

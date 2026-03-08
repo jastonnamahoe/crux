@@ -14,6 +14,8 @@ public final class CodeGen extends InstVisitor {
   private final IRValueFormatter irFormat = new IRValueFormatter();
   private final Program p;
   private final CodePrinter out;
+  private HashMap<Value, Integer> stackSlots;
+  private int nextSlot;
 
   public CodeGen(Program p) {
     this.p = p;
@@ -24,7 +26,19 @@ public final class CodeGen extends InstVisitor {
    * It should allocate space for globals call genCode for each Function
    */
   public void genCode() {
-    // Code here
+    Iterator<GlobalDecl> globals = p.getGlobals();
+    while (globals.hasNext()) {
+      GlobalDecl g = globals.next();
+      Symbol sym = g.getSymbol();
+      long numElements = ((IntegerConstant)g.getNumElement()).getValue();
+      long size = numElements * 8;
+      out.printCode(".comm _" + sym.getName() + ", " + size + ", 8");
+    }
+    int[] labelCounter = new int[]{0};
+    Iterator<Function> func = p.getFunctions();
+    while (func.hasNext()) {
+      genCode(func.next(), labelCounter);
+    }
     out.close();
   }
 
@@ -35,7 +49,58 @@ public final class CodeGen extends InstVisitor {
    */
   private void genCode(Function f, int[] count) {
     currLabelMap = f.assignLabels(count);
-    // Code here
+    stackSlots = new HashMap<>();
+    nextSlot = 0;
+    out.printCode(".globl _" + f.getName());
+    out.printLabel("_" + f.getName() + ":");
+    for (LocalVar param : f.getArguments()) {
+      getSlot(param);
+    }
+    int slots = nextSlot;
+    if (slots % 2 == 1) slots++;
+    out.printCode("enter $(" + (slots * 8) + "), $0");
+    Instruction start = f.getStart();
+    Stack<Instruction> stack = new Stack<>();
+    HashSet<Instruction> visited = new HashSet<>();
+    stack.push(start);
+    while (!stack.isEmpty()) {
+      Instruction inst = stack.pop();
+      if (visited.contains(inst)) continue;;
+      visited.add(inst);
+      if (currLabelMap.containsKey(inst)) {
+        out.printLabel(currLabelMap.get(inst) + ":");
+      }
+      inst.accept(this);
+      int numNext = inst.numNext();
+      if (numNext == 2) {
+        stack.push(inst.getNext(1));
+        stack.push(inst.getNext(0));
+      } else if (numNext == 1) {
+        stack.push(inst.getNext(0));
+      }
+    }
+    out.printCode("leave");
+    out.printCode("ret");
+  }
+
+  private int getSlot(Value v) {
+    if (!stackSlots.containsKey(v)) {
+      stackSlots.put(v, ++nextSlot);
+    }
+    return stackSlots.get(v);
+  }
+
+  private String stackAddr(Value v) {
+    if (v instanceof IntegerConstant) {
+      IntegerConstant ic = (IntegerConstant)v;
+      return "$" + ic.getValue();
+    } else if (v instanceof BooleanConstant){
+      BooleanConstant bc = (BooleanConstant)v;
+      return bc.getValue() ? "$1" : "$0";
+    } else {
+      int slot = getSlot(v);
+      return (-8 * slot) + "(%rbp)";
+    }
   }
 
   private void printInstructionInfo(Instruction i) {
@@ -45,25 +110,157 @@ public final class CodeGen extends InstVisitor {
 
   private HashMap<Instruction, String> currLabelMap;
 
-  public void visit(AddressAt i) {}
+  public void visit(AddressAt i) {
+    printInstructionInfo(i);
+    String dest = stackAddr(i.getDst());
+    String varName = i.getBase().getName();
+    out.printCode("movq " + varName + "@GOTPCREL(%rip), %r11");
+    if (i.getOffset() != null) {
+      String offset = stackAddr(i.getOffset());
+      out.printCode("movq " + offset + ", %r10");
+      out.printCode("imulq $8, %r10");
+      out.printCode("addq %r10, %r11");
+    }
+    out.printCode("movq %r11, " + dest);
+  }
 
-  public void visit(BinaryOperator i) {}
+  public void visit(BinaryOperator i) {
+    printInstructionInfo(i);
+    String left = stackAddr(i.getLeftOperand());
+    String right = stackAddr(i.getRightOperand());
+    String dest = stackAddr(i.getDst());
+    switch (i.getOperator()) {
+      case Add:
+        out.printCode("movq " + left + ", %r10");
+        out.printCode("addq " + right + ", %r10");
+        out.printCode("movq %r10, " + dest);
+        break;
+      case Sub:
+        out.printCode("movq " + left + ", %r10");
+        out.printCode("subq " + right + ", %r10");
+        out.printCode("movq %r10, " + dest);
+        break;
+      case Mul:
+        out.printCode("movq " + left + ", %r10");
+        out.printCode("imulq " + right + ", %r10");
+        out.printCode("movq %r10, " + dest);
+        break;
+      case Div:
+        out.printCode("movq " + left + ", %rax");
+        out.printCode("cqto");
+        out.printCode("idivq " + right);
+        out.printCode("movq %rax, " + dest);
+        break;
+      default: throw new UnsupportedOperationException("Unknown operator: " + i.getOperator());
+    }
+  }
 
-  public void visit(CompareInst i) {}
+  public void visit(CompareInst i) {
+    printInstructionInfo(i);
+    String left = stackAddr(i.getLeftOperand());
+    String right = stackAddr(i.getRightOperand());
+    String dest = stackAddr(i.getDst());
+    out.printCode("movq $0, %rax");
+    out.printCode("movq $1, %r10");
+    out.printCode("movq " + left + ", %r11");
+    out.printCode("cmp " + right + ", %r11");
+    switch (i.getPredicate()) {
+      case GE: out.printCode("cmovge %r10, %rax"); break;
+      case GT: out.printCode("cmovg %r10, %rax"); break;
+      case LE: out.printCode("cmovle %r10, %rax"); break;
+      case LT: out.printCode("cmovl %r10, %rax"); break;
+      case EQ: out.printCode("cmove %r10, %rax"); break;
+      case NE: out.printCode("cmovne %r10, %rax"); break;
+    }
+    out.printCode("movq %rax, " + dest);
+  }
 
-  public void visit(CopyInst i) {}
+  public void visit(CopyInst i) {
+    printInstructionInfo(i);
+    String src = stackAddr(i.getSrcValue());
+    String dest = stackAddr(i.getDstVar());
+    out.printCode("movq " + src + ", %r10");
+    out.printCode("movq %r10, " + dest);
+  }
 
-  public void visit(JumpInst i) {}
+  public void visit(JumpInst i) {
+    printInstructionInfo(i);
+    Instruction target = i.getNext(0);
+    String label = currLabelMap.get(target);
+    if (i.getPredicate() != null) {
+      String cond = stackAddr(i.getPredicate());
+      out.printCode("movq " + cond + ", %r10");
+      out.printCode("cmp $1, %r10");
+      out.printCode("je " + label);
+    } else {
+      out.printCode("jmp " + label);
+    }
+  }
 
-  public void visit(LoadInst i) {}
+  public void visit(LoadInst i) {
+  printInstructionInfo(i);
+  String addr = stackAddr(i.getSrcAddress());
+  String dest = stackAddr(i.getDst());
+  out.printCode("movq " + addr + ", %r10");
+  out.printCode("movq 0(%r10), %r10");
+  out.printCode("movq %r10, " + dest);
+  }
 
-  public void visit(NopInst i) {}
+  public void visit(NopInst i) {
+    out.printCode("nop");
+  }
 
-  public void visit(StoreInst i) {}
+  public void visit(StoreInst i) {
+    printInstructionInfo(i);
+    String src = stackAddr(i.getSrcValue());
+    String dest = stackAddr(i.getDestAddress());
+    out.printCode("movq " + dest + ", %r11");
+    out.printCode("movq " + src + ", %r10");
+    out.printCode("movq %r10, 0(%r11)");
+  }
 
-  public void visit(ReturnInst i) {}
+  public void visit(ReturnInst i) {
+    printInstructionInfo(i);
+    if (i.getReturnValue() != null) {
+      String ret = stackAddr(i.getReturnValue());
+      out.printCode("movq " + ret + ", %rax");
+    }
+    out.printCode("leave");
+    out.printCode("ret");
+  }
 
-  public void visit(CallInst i) {}
+  public void visit(CallInst i) {
+    printInstructionInfo(i);
+    String[] argRegs = {"%rdi", "%rsi", "%rdx", "%rcx", "%r8", "%r9"};
+    List<LocalVar> params = i.getParams();
+    int n = params.size();
+    for (int j = 0; j < Math.min(6, n); j++) {
+      String arg = stackAddr(params.get(j));
+      out.printCode("movq " + arg + ", " + argRegs[j]);
+    }
+    for (int j = n - 1; j >= 6; j--) {
+      String arg = stackAddr(params.get(j));
+      out.printCode("movq " + arg + ", %r10");
+      out.printCode("pushq %r10");
+    }
+    out.printCode("call _" + i.getCallee().getName());
+    if (n > 6) {
+      out.printCode("addq $" + (8 * (n - 6)) + ", %rsp");
+    }
+    if (i.getDst() != null) {
+      String dest = stackAddr(i.getDst());
+      out.printCode("movq %rax, " + dest);
+    }
+  }
 
-  public void visit(UnaryNotInst i) {}
+  public void visit(UnaryNotInst i) {
+    printInstructionInfo(i);
+    String src = stackAddr(i.getInner());
+    String dest = stackAddr(i.getDst());
+    out.printCode("movq " + src + ", %r10");
+    out.printCode("cmp $0, %r10");
+    out.printCode("sete %al");
+    out.printCode("movzbq %al, %r10");
+    out.printCode("movq %r10, " + dest);
+  }
 }

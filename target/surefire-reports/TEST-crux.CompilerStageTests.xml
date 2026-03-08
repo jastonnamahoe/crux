@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="crux.CompilerStageTests" time="0.932" tests="50" errors="0" skipped="0" failures="0">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="crux.CompilerStageTests" time="18.91" tests="50" errors="33" skipped="0" failures="5">
   <properties>
     <property name="gopherProxySet" value="false"/>
     <property name="awt.toolkit" value="sun.lwawt.macosx.LWCToolkit"/>
@@ -16,7 +16,7 @@
     <property name="user.country" value="US"/>
     <property name="sun.java.launcher" value="SUN_STANDARD"/>
     <property name="sun.boot.library.path" value="/Library/Java/JavaVirtualMachines/temurin-11.jdk/Contents/Home/lib"/>
-    <property name="sun.java.command" value="/Users/jaston/IdeaProjects/crux/target/surefire/surefirebooter14083460873534365925.jar /Users/jaston/IdeaProjects/crux/target/surefire 2026-02-21T12-38-40_101-jvmRun1 surefire17243594655722612061tmp surefire_06575937044407654991tmp"/>
+    <property name="sun.java.command" value="/Users/jaston/IdeaProjects/crux/target/surefire/surefirebooter3230668143294397317.jar /Users/jaston/IdeaProjects/crux/target/surefire 2026-03-08T16-45-47_366-jvmRun1 surefire3829786718281214864tmp surefire_013384200773808103785tmp"/>
     <property name="http.nonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
     <property name="jdk.debug" value="release"/>
     <property name="surefire.test.class.path" value="/Users/jaston/IdeaProjects/crux/target/test-classes:/Users/jaston/IdeaProjects/crux/target/classes:/Users/jaston/.m2/repository/org/antlr/antlr4-runtime/4.7.2/antlr4-runtime-4.7.2.jar:/Users/jaston/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.5.2/junit-jupiter-api-5.5.2.jar:/Users/jaston/.m2/repository/org/apiguardian/apiguardian-api/1.1.0/apiguardian-api-1.1.0.jar:/Users/jaston/.m2/repository/org/opentest4j/opentest4j/1.2.0/opentest4j-1.2.0.jar:/Users/jaston/.m2/repository/org/junit/platform/junit-platform-commons/1.5.2/junit-platform-commons-1.5.2.jar:/Users/jaston/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.5.2/junit-jupiter-engine-5.5.2.jar:/Users/jaston/.m2/repository/org/junit/platform/junit-platform-engine/1.5.2/junit-platform-engine-1.5.2.jar:"/>
@@ -34,7 +34,7 @@
     <property name="java.specification.name" value="Java Platform API Specification"/>
     <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
     <property name="java.awt.graphicsenv" value="sun.awt.CGraphicsEnvironment"/>
-    <property name="surefire.real.class.path" value="/Users/jaston/IdeaProjects/crux/target/surefire/surefirebooter14083460873534365925.jar"/>
+    <property name="surefire.real.class.path" value="/Users/jaston/IdeaProjects/crux/target/surefire/surefirebooter3230668143294397317.jar"/>
     <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
     <property name="ftp.nonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
     <property name="java.runtime.version" value="11.0.16.1+1"/>
@@ -66,54 +66,268 @@
     <property name="java.class.version" value="55.0"/>
     <property name="socksNonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
   </properties>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.135"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.045"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.007"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.039"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.005"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.021"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.003"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.004"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.005"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.007"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.007"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.01"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.022"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.007"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.006"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.006"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.041"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.005"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.005"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.005"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.005"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.004"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.009"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.003"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.003"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.007"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.01"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.006"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.005"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.007"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.007"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.014"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.009"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.01"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.007"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.004"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.003"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.018"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.053"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.017"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.01"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.008"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.004"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.011"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.006"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.017"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.003"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.002"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.022"/>
-  <testcase name="emulateIR" classname="crux.CompilerStageTests" time="0.039"/>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="1.271"/>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.63"/>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.588"/>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.569"/>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.614"/>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.27">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.574"/>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.564"/>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.573">
+    <failure type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: CodeGen for program crux/stages/codegen/test09.crx differs from expected output. ==> expected: <41> but was: <8601347520>
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:298)
+]]></failure>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.236">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.575"/>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.241">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.601"/>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.237">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.229">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.229">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.246">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.235">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.229">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.551"/>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.6"/>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.23">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.23">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.262">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.237">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.268">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.359">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.589">
+    <failure type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: CodeGen for program crux/stages/codegen/test28.crx differs from expected output. ==> expected: <789> but was: <1297708313688>
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:298)
+]]></failure>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.583">
+    <failure type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: 
+CodeGen for program crux/stages/codegen/test29.crx differs from expected output. ==> expected: <true
+false
+false> but was: <true
+true
+true>
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:298)
+]]></failure>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.232">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.235">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.237">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.233">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.592"/>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.586">
+    <failure type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: 
+CodeGen for program crux/stages/codegen/test35.crx differs from expected output. ==> expected: <0
+1
+12
+123> but was: <0
+1
+436446784213093262016
+4364467842130932620161603473977197527213>
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:298)
+]]></failure>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.235">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.23">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.248">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.25">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.234">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.238">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.245">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.228">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.237">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.585">
+    <failure type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: 
+CodeGen for program crux/stages/codegen/test45.crx differs from expected output. ==> expected: <1
+2
+3
+4
+5
+6
+7
+8
+9> but was: <6
+7
+8
+9
+13049602640
+0
+0
+704
+13049601936>
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:298)
+]]></failure>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.255">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.231">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.233">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.229">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
+  <testcase name="codegen" classname="crux.CompilerStageTests" time="0.249">
+    <error type="java.util.concurrent.ExecutionException"><![CDATA[java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+]]></error>
+  </testcase>
 </testsuite>
