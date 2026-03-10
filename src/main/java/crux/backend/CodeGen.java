@@ -1,9 +1,13 @@
 package crux.backend;
 
 import crux.ast.SymbolTable.Symbol;
+import crux.ast.types.BoolType;
+import crux.ast.types.IntType;
+import crux.ast.types.Type;
 import crux.ir.*;
 import crux.ir.insts.*;
 import crux.printing.IRValueFormatter;
+import org.antlr.v4.runtime.CodePointBuffer;
 
 import java.util.*;
 
@@ -16,6 +20,8 @@ public final class CodeGen extends InstVisitor {
   private final CodePrinter out;
   private HashMap<Value, Integer> stackSlots;
   private int nextSlot;
+  private Set<String> globalSymbols;
+  private int tmpCounter = 0;
 
   public CodeGen(Program p) {
     this.p = p;
@@ -26,13 +32,15 @@ public final class CodeGen extends InstVisitor {
    * It should allocate space for globals call genCode for each Function
    */
   public void genCode() {
+    globalSymbols = new HashSet<>();
     Iterator<GlobalDecl> globals = p.getGlobals();
     while (globals.hasNext()) {
       GlobalDecl g = globals.next();
       Symbol sym = g.getSymbol();
+      globalSymbols.add(sym.getName());
       long numElements = ((IntegerConstant)g.getNumElement()).getValue();
       long size = numElements * 8;
-      out.printCode(".comm _" + sym.getName() + ", " + size + ", 8");
+      out.printCode(".comm " + sym.getName() + ", " + size + ", 8");
     }
     int[] labelCounter = new int[]{0};
     Iterator<Function> func = p.getFunctions();
@@ -40,6 +48,49 @@ public final class CodeGen extends InstVisitor {
       genCode(func.next(), labelCounter);
     }
     out.close();
+  }
+
+  private void allocateSlots(Function f) {
+    HashSet<Instruction> visited = new HashSet<>();
+    Stack<Instruction> work = new Stack<>();
+    work.push(f.getStart());
+    while (!work.isEmpty()) {
+      Instruction inst = work.pop();
+      if (visited.contains(inst)) continue;
+      visited.add(inst);
+      if (inst instanceof AddressAt) allocate(((AddressAt) inst).getDst());
+      else if (inst instanceof BinaryOperator) allocate(((BinaryOperator) inst).getDst());
+      else if (inst instanceof CompareInst) allocate(((CompareInst) inst).getDst());
+      else if (inst instanceof CopyInst) allocate(((CopyInst) inst).getDstVar());
+      else if (inst instanceof LoadInst) allocate(((LoadInst) inst).getDst());
+      else if (inst instanceof CallInst) {
+        CallInst c = (CallInst) inst;
+        if (c.getDst() == null) {
+          tmpCounter += 2;
+          LocalVar dummyDst = new LocalVar(new IntType(), "t" + tmpCounter);
+          allocate(dummyDst);
+        }
+        if (c.getDst() != null) {
+          allocate(c.getDst());
+        }
+      }
+      else if (inst instanceof UnaryNotInst) allocate(((UnaryNotInst) inst).getDst());
+
+      for (int i = 0; i < inst.numNext(); i++) {
+        work.push(inst.getNext(i));
+      }
+    }
+  }
+
+  private void allocate(Value v) {
+    if (v == null) return;
+    if (v instanceof IntegerConstant || v instanceof BooleanConstant) return;
+    if (v instanceof LocalVar && globalSymbols.contains(((LocalVar)v).getName())) {
+      //System.out.println("Global value: " + v + ", skipping stack slot");
+      return;
+    }
+    //System.out.println("Allocating slot " + (nextSlot + 1) + " for Value: " + v);
+    getSlot(v);
   }
 
   /**
@@ -51,21 +102,33 @@ public final class CodeGen extends InstVisitor {
     currLabelMap = f.assignLabels(count);
     stackSlots = new HashMap<>();
     nextSlot = 0;
-    out.printCode(".globl _" + f.getName());
-    out.printLabel("_" + f.getName() + ":");
+    out.printCode(".globl " + f.getName());
+    out.printLabel(f.getName() + ":");
     for (LocalVar param : f.getArguments()) {
       getSlot(param);
     }
+    allocateSlots(f);
     int slots = nextSlot;
-    if (slots % 2 == 1) slots++;
-    out.printCode("enter $(" + (slots * 8) + "), $0");
+    //System.out.println("Slots # 1: " + slots);
+    if (slots % 2 != 0) slots++;
+    //System.out.println("Slots # 2: " + slots);
+    out.printCode("enter $" + (slots * 8) + ", $0");
+    String[] argRegs = {"%rdi", "%rsi", "%rdx", "%rcx", "%r8", "%r9"};
+    List<LocalVar> args = f.getArguments();
+    for (int i = 0; i < Math.min(args.size(), 6); i++) {
+      String addr = stackAddr(args.get(i));
+      out.printCode("movq " + argRegs[i] + ", " + addr);
+    }
     Instruction start = f.getStart();
     Stack<Instruction> stack = new Stack<>();
     HashSet<Instruction> visited = new HashSet<>();
     stack.push(start);
     while (!stack.isEmpty()) {
       Instruction inst = stack.pop();
-      if (visited.contains(inst)) continue;;
+      if (visited.contains(inst)) {
+        out.printCode("jmp " + currLabelMap.get(inst));
+        continue;
+      }
       visited.add(inst);
       if (currLabelMap.containsKey(inst)) {
         out.printLabel(currLabelMap.get(inst) + ":");
@@ -97,6 +160,15 @@ public final class CodeGen extends InstVisitor {
     } else if (v instanceof BooleanConstant){
       BooleanConstant bc = (BooleanConstant)v;
       return bc.getValue() ? "$1" : "$0";
+    } else if (v instanceof LocalVar) {
+      String name = ((LocalVar)v).getName();
+      //System.out.println("stackAddr called for " + v + ", isGlobal=" + globalSymbols.contains(name));
+      if (globalSymbols.contains(name)) {
+        return name + "@GOTPCREL(%rip)";
+      } else {
+        int slot = getSlot(v);
+        return (-8 * slot) + "(%rbp)";
+      }
     } else {
       int slot = getSlot(v);
       return (-8 * slot) + "(%rbp)";
@@ -110,11 +182,26 @@ public final class CodeGen extends InstVisitor {
 
   private HashMap<Instruction, String> currLabelMap;
 
+  private Value symToValue(Symbol sym) {
+    for (Value v : stackSlots.keySet()) {
+      if (v instanceof LocalVar && ((LocalVar) v).getName().equals(sym.getName())) {
+        return v;
+      }
+    }
+    return null;
+  }
+
   public void visit(AddressAt i) {
-    printInstructionInfo(i);
+    //printInstructionInfo(i);
     String dest = stackAddr(i.getDst());
-    String varName = i.getBase().getName();
-    out.printCode("movq " + varName + "@GOTPCREL(%rip), %r11");
+    String baseName = i.getBase().getName();
+    if (globalSymbols.contains(baseName)) {
+      out.printCode("movq " + baseName + "@GOTPCREL(%rip), %r11");
+    } else {
+      Value localVal = symToValue(i.getBase());
+      int slot = getSlot(localVal);
+      out.printCode("leaq " + (-8 * slot) + "(%rbp), %r11");
+    }
     if (i.getOffset() != null) {
       String offset = stackAddr(i.getOffset());
       out.printCode("movq " + offset + ", %r10");
@@ -125,7 +212,7 @@ public final class CodeGen extends InstVisitor {
   }
 
   public void visit(BinaryOperator i) {
-    printInstructionInfo(i);
+    //printInstructionInfo(i);
     String left = stackAddr(i.getLeftOperand());
     String right = stackAddr(i.getRightOperand());
     String dest = stackAddr(i.getDst());
@@ -156,7 +243,7 @@ public final class CodeGen extends InstVisitor {
   }
 
   public void visit(CompareInst i) {
-    printInstructionInfo(i);
+    //printInstructionInfo(i);
     String left = stackAddr(i.getLeftOperand());
     String right = stackAddr(i.getRightOperand());
     String dest = stackAddr(i.getDst());
@@ -176,7 +263,7 @@ public final class CodeGen extends InstVisitor {
   }
 
   public void visit(CopyInst i) {
-    printInstructionInfo(i);
+    //printInstructionInfo(i);
     String src = stackAddr(i.getSrcValue());
     String dest = stackAddr(i.getDstVar());
     out.printCode("movq " + src + ", %r10");
@@ -184,7 +271,7 @@ public final class CodeGen extends InstVisitor {
   }
 
   public void visit(JumpInst i) {
-    printInstructionInfo(i);
+    //printInstructionInfo(i);
     Instruction target = i.getNext(0);
     String label = currLabelMap.get(target);
     if (i.getPredicate() != null) {
@@ -195,14 +282,34 @@ public final class CodeGen extends InstVisitor {
     } else {
       out.printCode("jmp " + label);
     }
+    /*printInstructionInfo(i);
+    if (i.getPredicate() != null) {
+      String cond = stackAddr(i.getPredicate());
+      Instruction trueTarget = i.getNext(0);
+      Instruction falseTarget = i.getNext(1);
+      String trueLabel = currLabelMap.get(trueTarget);
+      String falseLabel = currLabelMap.get(falseTarget);
+      out.printCode("movq " + cond + ", %r10");
+      out.printCode("cmp $1, %r10");
+      if (trueLabel != null) out.printCode("je " + trueLabel);
+      if (falseLabel != null) out.printCode("jmp " + falseLabel);
+    } else {
+      Instruction target = i.getNext(0);
+      String label = currLabelMap.get(target);
+      if (label != null) out.printCode("jmp " + label);
+    }*/
   }
 
   public void visit(LoadInst i) {
-  printInstructionInfo(i);
+  //printInstructionInfo(i);
   String addr = stackAddr(i.getSrcAddress());
   String dest = stackAddr(i.getDst());
-  out.printCode("movq " + addr + ", %r10");
-  out.printCode("movq 0(%r10), %r10");
+  if (globalSymbols.contains(addr)) {
+    out.printCode("movq " + addr + ", %r10");
+  } else {
+    out.printCode("movq " + addr + ", %r10");
+    out.printCode("movq 0(%r10), %r10");
+  }
   out.printCode("movq %r10, " + dest);
   }
 
@@ -211,26 +318,28 @@ public final class CodeGen extends InstVisitor {
   }
 
   public void visit(StoreInst i) {
-    printInstructionInfo(i);
+    //printInstructionInfo(i);
     String src = stackAddr(i.getSrcValue());
     String dest = stackAddr(i.getDestAddress());
-    out.printCode("movq " + dest + ", %r11");
-    out.printCode("movq " + src + ", %r10");
-    out.printCode("movq %r10, 0(%r11)");
+    if (globalSymbols.contains(dest)) {
+      out.printCode("movq " + src + ", " + dest);
+    } else {
+      out.printCode("movq " + src + ", %r10");
+      out.printCode("movq " + dest + ", %r11");
+      out.printCode("movq %r10, 0(%r11)");
+    }
   }
 
   public void visit(ReturnInst i) {
-    printInstructionInfo(i);
+    //printInstructionInfo(i);
     if (i.getReturnValue() != null) {
       String ret = stackAddr(i.getReturnValue());
       out.printCode("movq " + ret + ", %rax");
     }
-    out.printCode("leave");
-    out.printCode("ret");
   }
 
   public void visit(CallInst i) {
-    printInstructionInfo(i);
+    //printInstructionInfo(i);
     String[] argRegs = {"%rdi", "%rsi", "%rdx", "%rcx", "%r8", "%r9"};
     List<LocalVar> params = i.getParams();
     int n = params.size();
@@ -243,7 +352,7 @@ public final class CodeGen extends InstVisitor {
       out.printCode("movq " + arg + ", %r10");
       out.printCode("pushq %r10");
     }
-    out.printCode("call _" + i.getCallee().getName());
+    out.printCode("call " + i.getCallee().getName());
     if (n > 6) {
       out.printCode("addq $" + (8 * (n - 6)) + ", %rsp");
     }
@@ -254,7 +363,7 @@ public final class CodeGen extends InstVisitor {
   }
 
   public void visit(UnaryNotInst i) {
-    printInstructionInfo(i);
+    //printInstructionInfo(i);
     String src = stackAddr(i.getInner());
     String dest = stackAddr(i.getDst());
     out.printCode("movq " + src + ", %r10");

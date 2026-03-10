@@ -1,151 +1,13 @@
 -------------------------------------------------------------------------------
 Test set: crux.CompilerStageTests
 -------------------------------------------------------------------------------
-Tests run: 50, Failures: 5, Errors: 33, Skipped: 0, Time elapsed: 18.91 s <<< FAILURE! - in crux.CompilerStageTests
+Tests run: 50, Failures: 1, Errors: 28, Skipped: 0, Time elapsed: 21.334 s <<< FAILURE! - in crux.CompilerStageTests
+crux.CompilerStageTests.codegen  Time elapsed: 0.298 s  <<< ERROR!
+java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+
 crux.CompilerStageTests.codegen  Time elapsed: 0.27 s  <<< ERROR!
-java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
-	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
-Caused by: java.lang.Error: Assembling and linking failed
-
-crux.CompilerStageTests.codegen  Time elapsed: 0.573 s  <<< FAILURE!
-org.opentest4j.AssertionFailedError: CodeGen for program crux/stages/codegen/test09.crx differs from expected output. ==> expected: <41> but was: <8601347520>
-	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:298)
-
-crux.CompilerStageTests.codegen  Time elapsed: 0.236 s  <<< ERROR!
-java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
-	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
-Caused by: java.lang.Error: Assembling and linking failed
-
-crux.CompilerStageTests.codegen  Time elapsed: 0.241 s  <<< ERROR!
-java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
-	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
-Caused by: java.lang.Error: Assembling and linking failed
-
-crux.CompilerStageTests.codegen  Time elapsed: 0.237 s  <<< ERROR!
-java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
-	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
-Caused by: java.lang.Error: Assembling and linking failed
-
-crux.CompilerStageTests.codegen  Time elapsed: 0.229 s  <<< ERROR!
-java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
-	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
-Caused by: java.lang.Error: Assembling and linking failed
-
-crux.CompilerStageTests.codegen  Time elapsed: 0.229 s  <<< ERROR!
-java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
-	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
-Caused by: java.lang.Error: Assembling and linking failed
-
-crux.CompilerStageTests.codegen  Time elapsed: 0.246 s  <<< ERROR!
-java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
-	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
-Caused by: java.lang.Error: Assembling and linking failed
-
-crux.CompilerStageTests.codegen  Time elapsed: 0.235 s  <<< ERROR!
-java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
-	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
-Caused by: java.lang.Error: Assembling and linking failed
-
-crux.CompilerStageTests.codegen  Time elapsed: 0.229 s  <<< ERROR!
-java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
-	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
-Caused by: java.lang.Error: Assembling and linking failed
-
-crux.CompilerStageTests.codegen  Time elapsed: 0.23 s  <<< ERROR!
-java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
-	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
-Caused by: java.lang.Error: Assembling and linking failed
-
-crux.CompilerStageTests.codegen  Time elapsed: 0.23 s  <<< ERROR!
-java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
-	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
-Caused by: java.lang.Error: Assembling and linking failed
-
-crux.CompilerStageTests.codegen  Time elapsed: 0.262 s  <<< ERROR!
-java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
-	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
-Caused by: java.lang.Error: Assembling and linking failed
-
-crux.CompilerStageTests.codegen  Time elapsed: 0.237 s  <<< ERROR!
-java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
-	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
-Caused by: java.lang.Error: Assembling and linking failed
-
-crux.CompilerStageTests.codegen  Time elapsed: 0.268 s  <<< ERROR!
-java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
-	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
-Caused by: java.lang.Error: Assembling and linking failed
-
-crux.CompilerStageTests.codegen  Time elapsed: 0.359 s  <<< ERROR!
-java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
-	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
-Caused by: java.lang.Error: Assembling and linking failed
-
-crux.CompilerStageTests.codegen  Time elapsed: 0.589 s  <<< FAILURE!
-org.opentest4j.AssertionFailedError: CodeGen for program crux/stages/codegen/test28.crx differs from expected output. ==> expected: <789> but was: <1297708313688>
-	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:298)
-
-crux.CompilerStageTests.codegen  Time elapsed: 0.583 s  <<< FAILURE!
-org.opentest4j.AssertionFailedError: 
-CodeGen for program crux/stages/codegen/test29.crx differs from expected output. ==> expected: <true
-false
-false> but was: <true
-true
-true>
-	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:298)
-
-crux.CompilerStageTests.codegen  Time elapsed: 0.232 s  <<< ERROR!
-java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
-	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
-Caused by: java.lang.Error: Assembling and linking failed
-
-crux.CompilerStageTests.codegen  Time elapsed: 0.235 s  <<< ERROR!
-java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
-	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
-Caused by: java.lang.Error: Assembling and linking failed
-
-crux.CompilerStageTests.codegen  Time elapsed: 0.237 s  <<< ERROR!
-java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
-	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
-Caused by: java.lang.Error: Assembling and linking failed
-
-crux.CompilerStageTests.codegen  Time elapsed: 0.233 s  <<< ERROR!
-java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
-	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
-Caused by: java.lang.Error: Assembling and linking failed
-
-crux.CompilerStageTests.codegen  Time elapsed: 0.586 s  <<< FAILURE!
-org.opentest4j.AssertionFailedError: 
-CodeGen for program crux/stages/codegen/test35.crx differs from expected output. ==> expected: <0
-1
-12
-123> but was: <0
-1
-436446784213093262016
-4364467842130932620161603473977197527213>
-	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:298)
-
-crux.CompilerStageTests.codegen  Time elapsed: 0.235 s  <<< ERROR!
-java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
-	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
-Caused by: java.lang.Error: Assembling and linking failed
-
-crux.CompilerStageTests.codegen  Time elapsed: 0.23 s  <<< ERROR!
-java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
-	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
-Caused by: java.lang.Error: Assembling and linking failed
-
-crux.CompilerStageTests.codegen  Time elapsed: 0.248 s  <<< ERROR!
-java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
-	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
-Caused by: java.lang.Error: Assembling and linking failed
-
-crux.CompilerStageTests.codegen  Time elapsed: 0.25 s  <<< ERROR!
-java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
-	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
-Caused by: java.lang.Error: Assembling and linking failed
-
-crux.CompilerStageTests.codegen  Time elapsed: 0.234 s  <<< ERROR!
 java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
 	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
 Caused by: java.lang.Error: Assembling and linking failed
@@ -155,12 +17,42 @@ java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking
 	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
 Caused by: java.lang.Error: Assembling and linking failed
 
+crux.CompilerStageTests.codegen  Time elapsed: 0.231 s  <<< ERROR!
+java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+
+crux.CompilerStageTests.codegen  Time elapsed: 0.232 s  <<< ERROR!
+java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+
+crux.CompilerStageTests.codegen  Time elapsed: 0.247 s  <<< ERROR!
+java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+
+crux.CompilerStageTests.codegen  Time elapsed: 0.236 s  <<< ERROR!
+java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+
+crux.CompilerStageTests.codegen  Time elapsed: 0.238 s  <<< ERROR!
+java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+
+crux.CompilerStageTests.codegen  Time elapsed: 0.247 s  <<< ERROR!
+java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+
 crux.CompilerStageTests.codegen  Time elapsed: 0.245 s  <<< ERROR!
 java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
 	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
 Caused by: java.lang.Error: Assembling and linking failed
 
-crux.CompilerStageTests.codegen  Time elapsed: 0.228 s  <<< ERROR!
+crux.CompilerStageTests.codegen  Time elapsed: 0.239 s  <<< ERROR!
 java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
 	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
 Caused by: java.lang.Error: Assembling and linking failed
@@ -170,28 +62,47 @@ java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking
 	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
 Caused by: java.lang.Error: Assembling and linking failed
 
-crux.CompilerStageTests.codegen  Time elapsed: 0.585 s  <<< FAILURE!
-org.opentest4j.AssertionFailedError: 
-CodeGen for program crux/stages/codegen/test45.crx differs from expected output. ==> expected: <1
-2
-3
-4
-5
-6
-7
-8
-9> but was: <6
-7
-8
-9
-13049602640
-0
-0
-704
-13049601936>
-	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:298)
+crux.CompilerStageTests.codegen  Time elapsed: 0.239 s  <<< ERROR!
+java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
 
-crux.CompilerStageTests.codegen  Time elapsed: 0.255 s  <<< ERROR!
+crux.CompilerStageTests.codegen  Time elapsed: 0.245 s  <<< ERROR!
+java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+
+crux.CompilerStageTests.codegen  Time elapsed: 0.244 s  <<< ERROR!
+java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+
+crux.CompilerStageTests.codegen  Time elapsed: 0.251 s  <<< ERROR!
+java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+
+crux.CompilerStageTests.codegen  Time elapsed: 0.234 s  <<< ERROR!
+java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+
+crux.CompilerStageTests.codegen  Time elapsed: 0.25 s  <<< ERROR!
+java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+
+crux.CompilerStageTests.codegen  Time elapsed: 0.256 s  <<< ERROR!
+java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+
+crux.CompilerStageTests.codegen  Time elapsed: 0.246 s  <<< ERROR!
+java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+
+crux.CompilerStageTests.codegen  Time elapsed: 0.248 s  <<< ERROR!
 java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
 	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
 Caused by: java.lang.Error: Assembling and linking failed
@@ -201,7 +112,38 @@ java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking
 	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
 Caused by: java.lang.Error: Assembling and linking failed
 
-crux.CompilerStageTests.codegen  Time elapsed: 0.233 s  <<< ERROR!
+crux.CompilerStageTests.codegen  Time elapsed: 0.231 s  <<< ERROR!
+java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+
+crux.CompilerStageTests.codegen  Time elapsed: 0.578 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+CodeGen for program crux/stages/codegen/test45.crx differs from expected output. ==> expected: <1
+2
+3
+4
+5
+6
+7
+8
+9> but was: <1
+2
+3
+4
+5
+6
+1024
+0
+1>
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:298)
+
+crux.CompilerStageTests.codegen  Time elapsed: 0.253 s  <<< ERROR!
+java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+
+crux.CompilerStageTests.codegen  Time elapsed: 0.231 s  <<< ERROR!
 java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
 	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
 Caused by: java.lang.Error: Assembling and linking failed
@@ -211,7 +153,12 @@ java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking
 	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
 Caused by: java.lang.Error: Assembling and linking failed
 
-crux.CompilerStageTests.codegen  Time elapsed: 0.249 s  <<< ERROR!
+crux.CompilerStageTests.codegen  Time elapsed: 0.232 s  <<< ERROR!
+java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
+	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
+Caused by: java.lang.Error: Assembling and linking failed
+
+crux.CompilerStageTests.codegen  Time elapsed: 0.239 s  <<< ERROR!
 java.util.concurrent.ExecutionException: java.lang.Error: Assembling and linking failed
 	at crux.CompilerStageTests.lambda$codegen$9(CompilerStageTests.java:291)
 Caused by: java.lang.Error: Assembling and linking failed
